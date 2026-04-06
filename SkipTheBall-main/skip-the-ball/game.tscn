@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://b0yei26h8a74c"]
+
+[ext_resource type="Texture2D" uid="uid://dhamwwtc4s16t" path="res://sprites/ball.png" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://gtdd8t800if8" path="res://player.gd" id="1_feb5d"]
+[ext_resource type="Script" uid="uid://d2j4xno4c0l83" path="res://game.gd" id="1_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://cmbouytcvv1b7" path="res://sprites/floor.png" id="3_fc0e3"]
+[ext_resource type="Script" uid="uid://bcdpuxddi6kvo" path="res://star.gd" id="4_eow3j"]
+[ext_resource type="Texture2D" uid="uid://d3l8etpjbpt31" path="res://sprites/star.png" id="5_ryrav"]
+[ext_resource type="Script" uid="uid://tmxvan3sdl6y" path="res://bomb.gd" id="6_eow3j"]
+[ext_resource type="Texture2D" uid="uid://dcpw2o7fj5kv" path="res://sprites/bomb.png" id="6_ryrav"]
+[ext_resource type="Texture2D" uid="uid://blpena351cnxu" path="res://ui/game_over_screen.png" id="9_hve3p"]
+[ext_resource type="Texture2D" uid="uid://dpuu2krsly2xk" path="res://ui/restart_button.png" id="10_mfdv2"]
+[ext_resource type="Script" uid="uid://bpb1g35sqvjo2" path="res://ice.gd" id="11_iotsf"]
+[ext_resource type="Texture2D" uid="uid://bxlprcg7uw3mb" path="res://ice.png" id="11_mfdv2"]
+[ext_resource type="Script" uid="uid://yx4ak726d1t6" path="res://fire.gd" id="13_215e1"]
+[ext_resource type="Texture2D" uid="uid://dmpdsw7t8qp0w" path="res://ember.png" id="14_7sc4i"]
+[ext_resource type="Script" uid="uid://bd5861m8mkygd" path="res://pena.gd" id="15_80cx4"]
+[ext_resource type="Texture2D" uid="uid://drcvv4mq8y5ir" path="res://sprites/light.png" id="16_e8heu"]
+[ext_resource type="Script" uid="uid://he7o3wwo6nfr" path="res://peso.gd" id="17_rvswv"]
+[ext_resource type="Texture2D" uid="uid://cfqcsyyisv0do" path="res://sprites/heavy.png" id="18_boyg6"]
+[ext_resource type="Script" uid="uid://cqonpja1l3pon" path="res://power.gd" id="19_e36ub"]
+[ext_resource type="Texture2D" uid="uid://chtfhffw0minq" path="res://sprites/power.png" id="20_hb5m1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7jktm"]
+radius = 34.0147
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
+size = Vector2(1287, 100)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eow3j"]
+radius = 23.086792
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j5wjh"]
+radius = 23.021729
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iotsf"]
+texture = ExtResource("10_mfdv2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lc2xo"]
+texture = ExtResource("10_mfdv2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iotsf"]
+size = Vector2(112, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80cx4"]
+size = Vector2(84, 82)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rvswv"]
+radius = 32.06244
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e36ub"]
+size = Vector2(70.5, 66)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x5p1p"]
+radius = 26.305893
+
+[node name="Game" type="Node2D" unique_id=1191939532]
+script = ExtResource("1_j5wjh")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=872558452]
+position = Vector2(53, -33)
+script = ExtResource("1_feb5d")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1702640792]
+position = Vector2(568, 273)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_80nbo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=624356624]
+position = Vector2(569, 273)
+shape = SubResource("CircleShape2D_7jktm")
+
+[node name="floor" type="StaticBody2D" parent="." unique_id=1359022149]
+position = Vector2(-17, 28)
+
+[node name="Sprite2D" type="Sprite2D" parent="floor" unique_id=871162788]
+position = Vector2(576.00006, 540)
+scale = Vector2(0.9804687, 0.62898433)
+texture = ExtResource("3_fc0e3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=1954064867]
+position = Vector2(579, 518)
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="star" type="Area2D" parent="." unique_id=20611346]
+position = Vector2(23, -11)
+script = ExtResource("4_eow3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="star" unique_id=1513157368]
+position = Vector2(116, 167.99998)
+scale = Vector2(0.056249954, 0.053820312)
+texture = ExtResource("5_ryrav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="star" unique_id=1448025273]
+position = Vector2(117, 169)
+shape = SubResource("CircleShape2D_eow3j")
+
+[node name="bomb" type="Area2D" parent="." unique_id=1293469440]
+position = Vector2(-391, 57)
+script = ExtResource("6_eow3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="bomb" unique_id=185700915]
+position = Vector2(427, 202.00002)
+scale = Vector2(0.1, 0.091)
+texture = ExtResource("6_ryrav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bomb" unique_id=23168265]
+position = Vector2(426, 210)
+shape = SubResource("CircleShape2D_j5wjh")
+
+[node name="Score" type="Label" parent="." unique_id=928821036]
+offset_left = 350.0
+offset_top = -3.0
+offset_right = 636.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 60
+text = "Score: 0"
+
+[node name="GameOverUI" type="CanvasLayer" parent="." unique_id=1746757008]
+visible = false
+
+[node name="Control" type="Control" parent="GameOverUI" unique_id=982967147]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CenterContainer" type="CenterContainer" parent="GameOverUI/Control" unique_id=1301744127]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="GameOverUI/Control/CenterContainer" unique_id=1738856902]
+custom_minimum_size = Vector2(800, 600)
+layout_mode = 2
+texture = ExtResource("9_hve3p")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverUI/Control/CenterContainer/TextureRect" unique_id=1061778038]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.09900001
+anchor_top = 0.062000003
+anchor_right = -0.09900001
+anchor_bottom = 0.062000003
+offset_left = 377.2
+offset_top = 146.8
+offset_right = 589.2
+offset_bottom = 383.8
+alignment = 1
+
+[node name="ScoreFinal" type="Label" parent="GameOverUI/Control/CenterContainer/TextureRect/VBoxContainer" unique_id=702058406]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Total: 0"
+
+[node name="Button" type="Button" parent="GameOverUI/Control/CenterContainer/TextureRect/VBoxContainer" unique_id=1297773812]
+process_mode = 3
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_iotsf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_lc2xo")
+
+[node name="Ice" type="Area2D" parent="." unique_id=2042067662]
+script = ExtResource("11_iotsf")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ice" unique_id=1759004187]
+position = Vector2(2.000002, 0)
+scale = Vector2(0.15551764, 0.13940431)
+texture = ExtResource("11_mfdv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ice" unique_id=1707959304]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_iotsf")
+
+[node name="Fire" type="Area2D" parent="." unique_id=1337973742]
+script = ExtResource("13_215e1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Fire" unique_id=1829170282]
+scale = Vector2(0.14550777, 0.12768555)
+texture = ExtResource("14_7sc4i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fire" unique_id=520462952]
+shape = SubResource("RectangleShape2D_80cx4")
+
+[node name="Pena" type="Area2D" parent="." unique_id=835843125]
+script = ExtResource("15_80cx4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Pena" unique_id=587278626]
+position = Vector2(7.6293945e-06, -4.7683716e-07)
+scale = Vector2(0.09838866, 0.0553589)
+texture = ExtResource("16_e8heu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pena" unique_id=855946823]
+shape = SubResource("CircleShape2D_rvswv")
+
+[node name="peso" type="Area2D" parent="." unique_id=1467761071]
+script = ExtResource("17_rvswv")
+
+[node name="Sprite2D" type="Sprite2D" parent="peso" unique_id=1719086297]
+position = Vector2(7.6293945e-06, 0)
+scale = Vector2(0.09912111, 0.09844971)
+texture = ExtResource("18_boyg6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="peso" unique_id=1919776917]
+shape = SubResource("RectangleShape2D_e36ub")
+
+[node name="power" type="Area2D" parent="." unique_id=735306567]
+script = ExtResource("19_e36ub")
+
+[node name="Sprite2D" type="Sprite2D" parent="power" unique_id=219374836]
+position = Vector2(1.5258789e-05, 1.0000038)
+scale = Vector2(0.06665038, 0.07153319)
+texture = ExtResource("20_hb5m1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="power" unique_id=1170813107]
+shape = SubResource("CircleShape2D_x5p1p")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1593400964]
+
+[connection signal="body_entered" from="star" to="star" method="_on_body_entered"]
+[connection signal="body_entered" from="bomb" to="bomb" method="_on_body_entered"]
+[connection signal="pressed" from="GameOverUI/Control/CenterContainer/TextureRect/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="body_entered" from="Ice" to="." method="_on_ice_body_entered"]
+[connection signal="body_entered" from="Fire" to="." method="_on_fire_body_entered"]
+[connection signal="body_entered" from="Pena" to="Pena" method="_on_body_entered"]
+[connection signal="body_entered" from="peso" to="peso" method="_on_body_entered"]
+[connection signal="body_entered" from="power" to="power" method="_on_body_entered"]
